@@ -49,7 +49,7 @@ const sampleData = {
       name: "Blueberry Cheesecake",
       price: 950,
       image:
-        "https://images.unsplash.com/photo-1549122393-01369c09938e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+        "https://theobroma.in/cdn/shop/files/HIGHRESBlueberryCheesecake-Square_grande.jpg?v=1711180961",
       rating: 4.8,
       reviews: 124,
       description:
@@ -77,7 +77,7 @@ const sampleData = {
       name: "Red Velvet Romance",
       price: 850,
       image:
-        "https://images.unsplash.com/photo-1616541823720-7379424b3a40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+        "https://www.fnp.com/images/pr/l/v20250128222638/red-velvet-romance-cake_3.jpg",
       rating: 4.7,
       reviews: 156,
       description:
@@ -91,7 +91,7 @@ const sampleData = {
       name: "Classic Fruit Cake",
       price: 700,
       image:
-        "https://images.unsplash.com/photo-1627485801327-024f4e298549?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+        "https://bakebuddy.in/cdn/shop/files/Classic_Fruit_Cake_50f39ef2-f765-4e72-be72-0511e4c02b56.jpg?v=1706465465",
       rating: 4.6,
       reviews: 98,
       description:
@@ -106,7 +106,7 @@ const sampleData = {
       name: "Unicorn Fantasy",
       price: 2200,
       image:
-        "https://images.unsplash.com/photo-1579251847614-72d8a5d3f242?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+        "https://www.flavoursguru.com/image/cache/catalog/catimg/primary1/FGFDTCAKE906-1000x1000.jpg",
       rating: 5.0,
       reviews: 67,
       description:
@@ -134,7 +134,7 @@ const sampleData = {
       name: "Butterfly Garden",
       price: 1800,
       image:
-        "https://images.unsplash.com/photo-1621323933990-3f728c1106c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+        "https://liliyum.com/cdn/shop/files/ButterflyGardenCake_2400x.jpg?v=1723463051",
       rating: 4.9,
       reviews: 78,
       description:
@@ -148,7 +148,7 @@ const sampleData = {
       name: "Jungle Safari Adventure",
       price: 2500,
       image:
-        "https://images.unsplash.com/photo-1558985228-a4ac64188390?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+        "https://tfcakes.in/images/products/240531_125005_229_336.jpg",
       rating: 4.7,
       reviews: 92,
       description:
@@ -163,7 +163,7 @@ const sampleData = {
       name: "Lemon Drizzle Delight",
       price: 800,
       image:
-        "",
+        "https://recipesblob.oetker.co.uk/assets/e80965a322ee47aa9b53015e5293dff7/1272x764/lemon-drizzle.webp",
       rating: 4.5,
       reviews: 65,
       description:
@@ -177,7 +177,7 @@ const sampleData = {
       name: "Strawberry Shortcake",
       price: 1200,
       image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwvHaIOV0b1awoY71O0a9KzCgrduE2VxfNEQ&s",
+        "https://upload.wikimedia.org/wikipedia/en/f/ff/Strawberry_Shortcake_2003_Logo.png",
       rating: 4.7,
       reviews: 110,
       description:
@@ -205,7 +205,7 @@ const sampleData = {
       name: "Rainbow Layer Cake",
       price: 2000,
       image:
-        "https://www.dpsainiflorist.com/wp-content/uploads/2024/12/DP900911-scaled.jpeg",
+        "https://www.doorstepcake.com/wp-content/uploads/2022/10/two-tier-rainbow-cake_1-1.webp",
       rating: 4.9,
       reviews: 120,
       description:
@@ -228,7 +228,7 @@ const sampleData = {
       name: "Wedding Cakes",
       description: "Exquisite Wedding Cake Creations for Your Perfect Day",
       image:
-        "https://images.unsplash.com/photo-1587883234162-4d514068f6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+        "https://www.justbake.in/userfiles/wedding-cake-23.jpg",
       gradient: "from-blue-400 to-cyan-600",
       link: "/cakes/wedding",
     },
@@ -236,7 +236,7 @@ const sampleData = {
       name: "Anniversary Cakes",
       description: "Cherish Beautiful Memories with Anniversary Delights",
       image:
-        "https://images.unsplash.com/photo-1606983340126-62ab6d7c92a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+        "https://www.warmoven.in/cdn/shop/files/timeless-love-anniversary-cake.jpg?v=1749833305&width=1080",
       gradient: "from-blue-400 to-teal-600",
       link: "/cakes/anniversary",
     },
@@ -2092,11 +2092,6 @@ export default function App() {
               <h3 className="font-bold text-white mb-6 text-xl">Follow Us</h3>
               <div className="flex flex-wrap gap-4 mb-8">
                 {[
-                  {
-                    href: "https://www.instagram.com/explore/tags/tastenbite/",
-                    icon: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44c0-.795-.645-1.44-1.441-1.44z",
-                    color: "hover:text-pink-400",
-                  },
                   {
                     href: "https://twitter.com",
                     icon: "M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616v.064c0 2.298 1.634 4.212 3.791 4.649-.69.188-1.432.23-2.166.084.616 1.924 2.396 3.217 4.504 3.255-1.791 1.4-4.036 2.224-6.46 2.224-.42 0-.835-.025-1.243-.073 2.298 1.474 5.021 2.338 7.954 2.338 9.617 0 14.935-7.978 14.58-14.935 1.022-.733 1.902-1.637 2.604-2.702z",
