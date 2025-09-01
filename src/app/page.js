@@ -124,7 +124,7 @@ const sampleData = {
       rating: 4.8,
       reviews: 143,
       description:
-        "Layers of moist chocolate sponge and silky chocolate truffle ganache. A true indulgence for any chocoholic's birthday.",
+        "Layers of moist chocolate sponge and silky chocolate truffle ganache. A true indulgence for any chocoholic&apos;s birthday.",
       category: "birthday",
       flavors: ["Chocolate", "Truffle", "Hazelnut"],
       sizes: ["Small (500g)", "Medium (1kg)", "Large (2kg)"],
@@ -264,7 +264,7 @@ const sampleData = {
   testimonials: [
     {
       quote:
-        "The Unicorn cake was the star of my daughter's birthday party! It looked magical and tasted even better. Thank you, Taste N Bite!",
+        "The Unicorn cake was the star of my daughter&apos;s birthday party! It looked magical and tasted even better. Thank you, Taste N Bite!",
       author: "Priya Sharma",
       role: "Happy Parent",
       image: "https://i.pravatar.cc/150?img=1",
@@ -395,7 +395,7 @@ const AnimatedText = ({ text, el: Wrapper = "h2", className, style }) => {
 };
 const FloatingElements = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    {[...Array(10)].map((_, i) => (  // Increased elements for more animation
+    {[...Array(10)].map((_, i) => ( // Increased elements for more animation
       <motion.div
         key={i}
         className="absolute bg-blue-200 rounded-full opacity-30"
@@ -432,7 +432,7 @@ const ParallaxSection = ({ children, bgImage, bgColor = "bg-gray-50" }) => {
         <motion.div
           className="absolute inset-0 z-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${bgImage})`, y }}
-          loading="lazy"  // Added for faster loading
+          loading="lazy" // Added for faster loading
         />
       )}
       <div className="relative z-10">{children}</div>
@@ -445,7 +445,6 @@ const ProductModal = ({ product, onClose, onAddToCart }) => {
   const [selectedFlavor, setSelectedFlavor] = useState(product?.flavors[0]);
   const [selectedSize, setSelectedSize] = useState(product?.sizes[0]);
   const [adjustedPrice, setAdjustedPrice] = useState(product?.price);
-
   useEffect(() => {
     if (product) {
       let priceMultiplier = 1;
@@ -454,14 +453,11 @@ const ProductModal = ({ product, onClose, onAddToCart }) => {
       setAdjustedPrice(product.price * priceMultiplier);
     }
   }, [selectedSize, product]);
-
   if (!product) return null;
-
   const handleAdd = () => {
     onAddToCart({ ...product, quantity, flavor: selectedFlavor, size: selectedSize, price: adjustedPrice });
     onClose();
   };
-
   return (
     <AnimatePresence>
       <motion.div
@@ -480,11 +476,13 @@ const ProductModal = ({ product, onClose, onAddToCart }) => {
           className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl overflow-hidden grid grid-cols-1 md:grid-cols-2 ring-1 ring-blue-200"
         >
           <div className="relative">
-            <img
+            <Image
               src={product.image}
               alt={product.name}
+              width={500}
+              height={500}
               className="w-full h-full object-cover min-h-[300px] transition-transform duration-500 hover:scale-105"
-              loading="lazy"  // Optimized
+              loading="lazy" // Optimized
             />
             <div className="absolute top-4 right-4 bg-white/80 backdrop-blur-sm rounded-full p-2 z-10">
               <Heart className="text-blue-500 w-6 h-6 hover:fill-blue-500 transition-all" />
@@ -585,11 +583,11 @@ const ProductModal = ({ product, onClose, onAddToCart }) => {
 const ProductCard = ({ product, index, onQuickView, onAddToCart }) => (
   <motion.div
     className="bg-white rounded-3xl shadow-lg overflow-hidden group relative transform transition-all duration-500 hover:shadow-2xl ring-1 ring-blue-100"
-    initial={{ opacity: 0, y: 50, rotate: -5 }}  // Added more animation
+    initial={{ opacity: 0, y: 50, rotate: -5 }} // Added more animation
     whileInView={{ opacity: 1, y: 0, rotate: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.6, delay: index * 0.1 }}
-    whileHover={{ y: -10, scale: 1.02, rotate: 2 }}  // Enhanced hover
+    whileHover={{ y: -10, scale: 1.02, rotate: 2 }} // Enhanced hover
   >
     <div className="absolute top-4 right-4 bg-white/80 backdrop-blur-sm rounded-full p-2 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300">
       <motion.div whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }}>
@@ -597,11 +595,12 @@ const ProductCard = ({ product, index, onQuickView, onAddToCart }) => (
       </motion.div>
     </div>
     <div className="relative overflow-hidden">
-      <motion.img
+      <Image
         src={product.image || '/tnb4.png'}
         alt={product.name}
+        width={400}
+        height={224}
         className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700"
-        loading="lazy"  // Optimized for speed
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
         <motion.button
@@ -655,9 +654,11 @@ const CartItem = ({ item, onUpdateQuantity, onRemove }) => (
     transition={{ duration: 0.3 }}
     className="flex items-center gap-4 py-4 border-b border-gray-200"
   >
-    <img
+    <Image
       src={item.image}
       alt={item.name}
+      width={96}
+      height={96}
       className="w-24 h-24 rounded-lg object-cover shadow-md transition-transform hover:scale-105"
       loading="lazy"
     />
@@ -716,7 +717,7 @@ const HomePage = ({ onQuickView, onAddToCart, onNavigate }) => (
       />
       <div className="container mx-auto px-6 text-center z-10">
         <motion.div
-          initial={{ opacity: 0, y: 50, rotate: -10 }}  // Added rotation animation
+          initial={{ opacity: 0, y: 50, rotate: -10 }} // Added rotation animation
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mb-8"
@@ -756,7 +757,7 @@ const HomePage = ({ onQuickView, onAddToCart, onNavigate }) => (
           <motion.button
             onClick={() => onNavigate("cakes")}
             className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-4 px-10 rounded-full shadow-2xl relative overflow-hidden group text-lg"
-            whileHover={{ scale: 1.05, y: -3, rotate: 5 }}  // Added rotation
+            whileHover={{ scale: 1.05, y: -3, rotate: 5 }} // Added rotation
             whileTap={{ scale: 0.95 }}
           >
             <span className="relative z-10">Explore Our Menu</span>
@@ -765,7 +766,7 @@ const HomePage = ({ onQuickView, onAddToCart, onNavigate }) => (
           <motion.button
             onClick={() => onNavigate("contact")}
             className="border-2 border-blue-600 text-blue-600 font-bold py-4 px-10 rounded-full hover:bg-blue-600 hover:text-white transition-all duration-300 text-lg"
-            whileHover={{ scale: 1.05, y: -3, rotate: -5 }}  // Added rotation
+            whileHover={{ scale: 1.05, y: -3, rotate: -5 }} // Added rotation
             whileTap={{ scale: 0.95 }}
           >
             Custom Order
@@ -774,7 +775,7 @@ const HomePage = ({ onQuickView, onAddToCart, onNavigate }) => (
       </div>
     </section>
     <ProductSection
-      title="What's Trending"
+      title="What&apos;s Trending"
       subtitle="Explore our most popular and trending cakes, fresh from the oven!"
       products={sampleData.products.filter((p) => p.category === "trending")}
       onQuickView={onQuickView}
@@ -808,7 +809,7 @@ const ProductSection = ({
   <section className={`py-20 ${bgColor}`}>
     <div className="container mx-auto px-6">
       <motion.div
-        initial={{ opacity: 0, y: 30, scale: 0.9 }}  // Added scale animation
+        initial={{ opacity: 0, y: 30, scale: 0.9 }} // Added scale animation
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.7 }}
@@ -839,7 +840,7 @@ const ProductSection = ({
       <div className="text-center mt-16">
         <motion.button
           className="bg-gradient-to-r from-blue-600 via-indigo-700 to-blue-600 text-white font-bold py-4 px-12 rounded-full shadow-2xl relative overflow-hidden group text-lg"
-          whileHover={{ scale: 1.05, y: -2, rotate: 3 }}  // Added rotation
+          whileHover={{ scale: 1.05, y: -2, rotate: 3 }} // Added rotation
           whileTap={{ scale: 0.95 }}
         >
           <span className="relative z-10">Explore Full Collection</span>
@@ -858,15 +859,17 @@ const PhilosophySection = () => (
     <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
       <motion.div
         className="relative"
-        initial={{ opacity: 0, x: -50, rotate: -10 }}  // Added rotation
+        initial={{ opacity: 0, x: -50, rotate: -10 }} // Added rotation
         whileInView={{ opacity: 1, x: 0, rotate: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
         <div className="absolute -top-8 -left-8 w-full h-full bg-blue-50 rounded-3xl z-0 transform -rotate-3 shadow-md"></div>
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
           alt="Baking process"
+          width={800}
+          height={533}
           className="rounded-3xl shadow-2xl relative z-10 transition-transform duration-500 hover:scale-105"
           loading="lazy"
         />
@@ -887,8 +890,8 @@ const PhilosophySection = () => (
           transition={{ duration: 0.8, delay: 0.4 }}
         >
           At Taste N Bite, we believe that a cake is more than just a
-          dessert—it's a centerpiece of celebration, a token of love, and a
-          creator of memories. That's why we pour our hearts into every
+          dessert—it&apos;s a centerpiece of celebration, a token of love, and a
+          creator of memories. That&apos;s why we pour our hearts into every
           creation, using only the finest, locally-sourced ingredients.
         </motion.p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -909,7 +912,7 @@ const PhilosophySection = () => (
             <motion.div
               key={index}
               className="bg-blue-50 p-6 rounded-2xl text-center shadow-md"
-              initial={{ opacity: 0, y: 30, rotate: index % 2 === 0 ? -5 : 5 }}  // Added rotation
+              initial={{ opacity: 0, y: 30, rotate: index % 2 === 0 ? -5 : 5 }} // Added rotation
               whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.6 + index * 0.15 }}
@@ -965,7 +968,7 @@ const BuildCakeSection = ({ onNavigate }) => {
         />
         <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto mb-6 rounded-full"></div>
         <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-16 font-light">
-          Have a specific vision? Let's bring it to life! Customize your cake in
+          Have a specific vision? Let&apos;s bring it to life! Customize your cake in
           four simple steps for a truly personal touch.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -973,11 +976,11 @@ const BuildCakeSection = ({ onNavigate }) => {
             <motion.div
               key={index}
               className="group relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 ring-1 ring-blue-100"
-              initial={{ opacity: 0, y: 50, rotate: index * 5 - 10 }}  // Added rotation per step
+              initial={{ opacity: 0, y: 50, rotate: index * 5 - 10 }} // Added rotation per step
               whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ y: -10, rotate: 3 }}  // Enhanced hover
+              whileHover={{ y: -10, rotate: 3 }} // Enhanced hover
             >
               <div className="absolute top-0 right-8 text-8xl font-black text-gray-100/80 group-hover:text-blue-100 transition-colors">
                 0{index + 1}
@@ -999,7 +1002,7 @@ const BuildCakeSection = ({ onNavigate }) => {
           <motion.button
             onClick={() => onNavigate("contact")}
             className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-4 px-12 rounded-full shadow-2xl relative overflow-hidden group text-lg"
-            whileHover={{ scale: 1.05, y: -3, rotate: -3 }}  // Added rotation
+            whileHover={{ scale: 1.05, y: -3, rotate: -3 }} // Added rotation
             whileTap={{ scale: 0.95 }}
           >
             <span className="relative z-10">Start Customizing Now</span>
@@ -1014,7 +1017,7 @@ const CollectionsSection = ({ onNavigate }) => (
   <section className="py-24 bg-gray-900 relative overflow-hidden">
     <div className="container mx-auto px-6 relative z-10">
       <motion.div
-        initial={{ opacity: 0, y: 30, scale: 0.9 }}  // Added scale
+        initial={{ opacity: 0, y: 30, scale: 0.9 }} // Added scale
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
@@ -1033,18 +1036,19 @@ const CollectionsSection = ({ onNavigate }) => (
           <motion.div
             key={index}
             className="group relative overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-blue-100"
-            initial={{ opacity: 0, y: 50, rotate: index * 5 - 5 }}  // Added rotation
+            initial={{ opacity: 0, y: 50, rotate: index * 5 - 5 }} // Added rotation
             whileInView={{ opacity: 1, y: 0, rotate: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: index * 0.2 }}
             whileHover={{ y: -10, scale: 1.02, rotate: 2 }}
           >
             <div className="relative h-64 overflow-hidden">
-              <motion.img
+              <Image
                 src={collection.image}
                 alt={collection.name}
+                width={800}
+                height={533}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                loading="lazy"
               />
               <div
                 className={`absolute inset-0 bg-gradient-to-t ${collection.gradient} opacity-60 group-hover:opacity-40 transition-opacity duration-300`}
@@ -1108,20 +1112,22 @@ const TestimonialsSection = () => (
             <motion.div
               key={index}
               className="bg-white/10 backdrop-blur-lg rounded-3xl p-8 text-left min-w-[300px] md:min-w-[400px] shadow-lg border border-white/20"
-              initial={{ opacity: 0, y: 50, rotate: index % 2 === 0 ? -10 : 10 }}  // Added rotation
+              initial={{ opacity: 0, y: 50, rotate: index % 2 === 0 ? -10 : 10 }} // Added rotation
               whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ scale: 1.05, rotate: 5 }}  // Enhanced hover
+              whileHover={{ scale: 1.05, rotate: 5 }} // Enhanced hover
             >
               <Quote className="text-blue-300 w-12 h-12 mb-4 transform -scale-x-100" />
               <p className="text-white text-lg mb-6 leading-relaxed italic">
-                "{testimonial.quote}"
+                &quot;{testimonial.quote}&quot;
               </p>
               <div className="flex items-center">
-                <img
+                <Image
                   src={testimonial.image}
                   alt={testimonial.author}
+                  width={56}
+                  height={56}
                   className="w-14 h-14 rounded-full mr-4 border-2 border-blue-300"
                   loading="lazy"
                 />
@@ -1143,7 +1149,7 @@ const FeaturesSection = () => (
   <section className="py-24 bg-gradient-to-b from-blue-50 to-white relative">
     <div className="container mx-auto px-6">
       <motion.div
-        initial={{ opacity: 0, y: 30, scale: 0.9 }}  // Added scale
+        initial={{ opacity: 0, y: 30, scale: 0.9 }} // Added scale
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
@@ -1162,11 +1168,11 @@ const FeaturesSection = () => (
           <motion.div
             key={index}
             className="group text-center relative"
-            initial={{ opacity: 0, y: 50, rotate: index * 10 - 10 }}  // Added rotation
+            initial={{ opacity: 0, y: 50, rotate: index * 10 - 10 }} // Added rotation
             whileInView={{ opacity: 1, y: 0, rotate: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: index * 0.2 }}
-            whileHover={{ y: -10, rotate: 5 }}  // Enhanced
+            whileHover={{ y: -10, rotate: 5 }} // Enhanced
           >
             <motion.div
               className={`relative mx-auto w-20 h-20 rounded-2xl bg-gradient-to-r ${feature.color} flex items-center justify-center text-white mb-6 group-hover:rotate-6 transition-transform duration-300`}
@@ -1209,15 +1215,17 @@ const InstagramSection = () => (
             rel="noopener noreferrer"
             key={post.id}
             className="group relative overflow-hidden rounded-2xl aspect-square block shadow-md"
-            initial={{ opacity: 0, scale: 0.8, rotate: index * 5 - 20 }}  // Added rotation
+            initial={{ opacity: 0, scale: 0.8, rotate: index * 5 - 20 }} // Added rotation
             whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
             whileHover={{ scale: 1.05, zIndex: 10, rotate: 3 }}
           >
-            <img
+            <Image
               src={post.image}
               alt="Instagram post"
+              width={600}
+              height={600}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               loading="lazy"
             />
@@ -1238,7 +1246,7 @@ const InstagramSection = () => (
         target="_blank"
         rel="noopener noreferrer"
         className="bg-gradient-to-r from-blue-500 to-indigo-400 text-white font-bold py-4 px-12 rounded-full shadow-2xl relative overflow-hidden group text-lg"
-        whileHover={{ scale: 1.05, y: -3, rotate: -5 }}  // Added rotation
+        whileHover={{ scale: 1.05, y: -3, rotate: -5 }} // Added rotation
         whileTap={{ scale: 0.95 }}
       >
         Follow @tastenbite
@@ -1250,7 +1258,7 @@ const NewsletterSection = () => (
   <section className="py-24 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-800 relative overflow-hidden">
     <div className="container mx-auto px-6 text-center relative z-10">
       <motion.div
-        initial={{ opacity: 0, y: 30, scale: 0.9 }}  // Added scale
+        initial={{ opacity: 0, y: 30, scale: 0.9 }} // Added scale
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
@@ -1267,7 +1275,7 @@ const NewsletterSection = () => (
         </p>
         <motion.form
           className="max-w-md mx-auto bg-white/10 backdrop-blur-sm rounded-2xl p-2 flex ring-1 ring-blue-200"
-          whileHover={{ scale: 1.02, rotate: 2 }}  // Added rotation
+          whileHover={{ scale: 1.02, rotate: 2 }} // Added rotation
           onSubmit={(e) => e.preventDefault()}
         >
           <input
@@ -1340,7 +1348,7 @@ const CartPage = ({
           Your Cart is Empty
         </h2>
         <p className="text-gray-600 mb-8">
-          Looks like you haven't added anything to your cart yet.
+          Looks like you haven&apos;t added anything to your cart yet.
         </p>
         <motion.button
           onClick={() => onNavigate("home")}
@@ -1474,7 +1482,7 @@ const CartPage = ({
               <motion.button
                 type="submit"
                 className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3 rounded-full shadow-lg text-lg"
-                whileHover={{ scale: 1.05, rotate: 3 }}  // Added rotation
+                whileHover={{ scale: 1.05, rotate: 3 }} // Added rotation
                 whileTap={{ scale: 0.95 }}
               >
                 Place Order
@@ -1488,7 +1496,7 @@ const CartPage = ({
 };
 const OrderConfirmationPage = ({ onNavigate }) => (
   <motion.div
-    initial={{ opacity: 0, y: 50, scale: 0.8 }}  // Added scale
+    initial={{ opacity: 0, y: 50, scale: 0.8 }} // Added scale
     animate={{ opacity: 1, y: 0, scale: 1 }}
     className="container mx-auto px-6 py-32 text-center"
   >
@@ -1501,12 +1509,12 @@ const OrderConfirmationPage = ({ onNavigate }) => (
     </h1>
     <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-10">
       Your order has been placed successfully. A confirmation email has been
-      sent to you. We're already busy baking your delicious treats!
+      sent to you. We&apos;re already busy baking your delicious treats!
     </p>
     <motion.button
       onClick={() => onNavigate("home")}
       className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-4 px-12 rounded-full shadow-lg text-lg"
-      whileHover={{ scale: 1.05, rotate: -3 }}  // Added rotation
+      whileHover={{ scale: 1.05, rotate: -3 }} // Added rotation
       whileTap={{ scale: 0.95 }}
     >
       Continue Shopping
@@ -1525,7 +1533,6 @@ const CakesPage = ({ onQuickView, onAddToCart }) => {
     if (filterPrice === "high") priceMatch = product.price >= 2000;
     return categoryMatch && priceMatch;
   });
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -1597,13 +1604,15 @@ const AboutPage = () => (
     />
     <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
       Taste N Bite is a family-owned bakery dedicated to creating the finest
-      cakes using premium ingredients. Established in 2010, we've been
-      sweetening life's moments for over a decade.
+      cakes using premium ingredients. Established in 2010, we&apos;ve been
+      sweetening life&apos;s moments for over a decade.
     </p>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <img
+      <Image
         src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
         alt="Our Bakery"
+        width={800}
+        height={533}
         className="rounded-3xl shadow-lg"
         loading="lazy"
       />
@@ -1676,7 +1685,7 @@ const ContactPage = () => {
             <motion.button
               type="submit"
               className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3 px-8 rounded-full shadow-lg"
-              whileHover={{ scale: 1.05, rotate: 3 }}  // Added rotation
+              whileHover={{ scale: 1.05, rotate: 3 }} // Added rotation
               whileTap={{ scale: 0.95 }}
             >
               Send Message
@@ -1721,7 +1730,7 @@ export default function App() {
     }
   }, [cart]);
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1000);  // Reduced loading time for faster feel
+    const timer = setTimeout(() => setIsLoading(false), 1000); // Reduced loading time for faster feel
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", handleScroll);
     window.scrollTo(0, 0);
