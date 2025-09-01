@@ -163,7 +163,7 @@ const sampleData = {
       name: "Lemon Drizzle Delight",
       price: 800,
       image:
-        "https://images.unsplash.com/photo-1622629930433-48206d1b47bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        "",
       rating: 4.5,
       reviews: 65,
       description:
@@ -177,7 +177,7 @@ const sampleData = {
       name: "Strawberry Shortcake",
       price: 1200,
       image:
-        "https://images.unsplash.com/photo-1562440499-16c9f547c8b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwvHaIOV0b1awoY71O0a9KzCgrduE2VxfNEQ&s",
       rating: 4.7,
       reviews: 110,
       description:
@@ -191,7 +191,7 @@ const sampleData = {
       name: "Caramel Pecan Pie Cake",
       price: 1400,
       image:
-        "https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        "https://www.tfcakes.in/images/products/230202_121111_214_057.jpg",
       rating: 4.6,
       reviews: 85,
       description:
@@ -205,7 +205,7 @@ const sampleData = {
       name: "Rainbow Layer Cake",
       price: 2000,
       image:
-        "https://images.unsplash.com/photo-1621303834666-33e89c3104de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        "https://www.dpsainiflorist.com/wp-content/uploads/2024/12/DP900911-scaled.jpeg",
       rating: 4.9,
       reviews: 120,
       description:
@@ -598,7 +598,7 @@ const ProductCard = ({ product, index, onQuickView, onAddToCart }) => (
     </div>
     <div className="relative overflow-hidden">
       <motion.img
-        src={product.image}
+        src={product.image || '/tnb4.png'}
         alt={product.name}
         className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700"
         loading="lazy"  // Optimized for speed
