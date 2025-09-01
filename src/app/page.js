@@ -1833,7 +1833,7 @@ export default function App() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
           >
-            <Image src="/tnb4.png" alt="Taste N Bite" width={60} height={40} />
+          <Image src="/tnb4.png" alt="Taste N Bite" width={60} height={40} />
           </motion.div>
           <motion.h1
             className="text-4xl font-black bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mt-6"
